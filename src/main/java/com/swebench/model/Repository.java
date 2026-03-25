@@ -1,11 +1,13 @@
 package com.swebench.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.time.LocalDateTime;
 
 /**
  * Represents a GitHub repository candidate for task extraction.
  */
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class Repository {
     @JsonProperty("full_name")
     private String fullName;
@@ -51,6 +53,9 @@ public class Repository {
 
     @JsonProperty("java_percentage")
     private double javaPercentage;
+
+    @JsonProperty("java_version")
+    private String javaVersion;
 
     // Constructors
     public Repository() {}
@@ -183,6 +188,14 @@ public class Repository {
 
     public void setJavaPercentage(double javaPercentage) {
         this.javaPercentage = javaPercentage;
+    }
+
+    public String getJavaVersion() {
+        return javaVersion;
+    }
+
+    public void setJavaVersion(String javaVersion) {
+        this.javaVersion = javaVersion;
     }
 
     /**
